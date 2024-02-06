@@ -100,3 +100,5 @@ Click `Settings` -> `Manage Access` and invite those you wish to add. For this c
 Then invite the people (by username) who you want to have admin access. Then invite them to the project board.
 
 [Go to Top](#Table-of-Contents)
+***
+Contributors: Adam Smith
