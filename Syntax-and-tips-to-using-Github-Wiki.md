@@ -1,4 +1,3 @@
-Contributors: Adam Smith
 # Table of Contents
 1. [Top of Page](#top-of-page)
 2. [First Header](#first-header)
@@ -158,4 +157,5 @@ Insert a code block by copying and pasting your code surrounded by ` ```languang
 
 Reference this site for stuff like the caution block I used. Insert a link by hitting the 2 paperclips in the tool bar [Reference Doc](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
 
-
+***
+Contributors: Adam Smith
