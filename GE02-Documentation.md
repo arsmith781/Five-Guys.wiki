@@ -18,11 +18,11 @@ Agenda: (will edit soon)
 
 ***
 
-# 2.1 - (Title)
+# 2.1 - (Create Virtual Environment and Django project)
 
 Contributors: Zach Synder
 
-# 2.2 - (Title) 
+# 2.2 - (Create local git and github repository) 
 
 Contributors: Aidan Meshberg
 
