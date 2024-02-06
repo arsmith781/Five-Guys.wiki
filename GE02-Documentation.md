@@ -20,12 +20,12 @@ Agenda: (will edit soon)
 
 # 2.1 - (Title) by Zach Synder
 
-# 2.2 - (Title) by 
+# 2.2 - (Title) by Aidan Meshberg
 
-# 2.3 - (Title) by 
+# 2.3 - (Title) by Alejandro Barragan
 
-# 2.4 - (Title) by 
+# 2.4 - (Title) by Justin Mannar
 
-# 2.5 - (Title) by 
+# 2.5 - (Title) by Adam Smith
 
-# 2.6 - (Title) by 
+# 2.6 - (Title) by Zach Synder
