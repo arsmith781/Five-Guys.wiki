@@ -118,6 +118,13 @@ No one wants to shift through their wiki after making it and manually create a t
 If you're working on a regular doc (such as the read me) github will automatically create this for you. Go to this example (external repo) to see it
 
 [Example Read me page](https://github.com/arsmith781/Sandbox#)
+# External Documents
+To add a google doc make sure the permission level of the doc is set to "Anyone with a link can access. 
+
+[Google Doc Example](https://docs.google.com/document/d/1EHUoHCw2ZPESCM2W4YqSZSmlzTepDgtfYCqrp35o6y4/edit?usp=sharing)
+
+To insert a word doc drag and drop it to the spot you want to insert it. when someone clicks on it it will download to their machine
+[document exmaple.docx](https://github.com/arsmith781/Five-Guys/files/14174205/document.exmaple.docx)
 
 ***
 # TLDR
