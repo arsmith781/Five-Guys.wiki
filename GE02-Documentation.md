@@ -15,3 +15,17 @@ Scrum Synchronous Stand-Up Meeting: Wednesday 5:45-7:00pm
 Asynchronous team check in schedule: Mon-Fri, expect response within 24 hours. If over weekend, expect response Mon
 
 Agenda: (will edit soon)
+
+***
+
+# 2.1 - (Title) by Zach Synder
+
+# 2.2 - (Title) by 
+
+# 2.3 - (Title) by 
+
+# 2.4 - (Title) by 
+
+# 2.5 - (Title) by 
+
+# 2.6 - (Title) by 
