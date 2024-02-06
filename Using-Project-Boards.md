@@ -98,3 +98,5 @@ Click `Settings` -> `Manage Access` and invite those you wish to add. For this c
 <img width="1440" alt="image" src="https://github.com/arsmith781/Five-Guys/assets/92188553/f35c8208-7b01-43a6-8b94-a7e0a199d76e">
 
 Then invite the people (by username) who you want to have admin access. Then invite them to the project board.
+
+[Go to Top](#Table-of-Contents)
