@@ -18,14 +18,24 @@ Agenda: (will edit soon)
 
 ***
 
-# 2.1 - (Title) by Zach Synder
+# 2.1 - (Title)
 
-# 2.2 - (Title) by Aidan Meshberg
+Contributors: Zach Synder
 
-# 2.3 - (Title) by Alejandro Barragan
+# 2.2 - (Title) 
 
-# 2.4 - (Title) by Justin Mannar
+Contributors: Aidan Meshberg
 
-# 2.5 - (Title) by Adam Smith
+# 2.3 - (Title)
 
-# 2.6 - (Title) by Zach Synder
+
+Contributors: Alejandro Barragan
+# 2.4 - (Title)
+
+Contributors: Justin Mannar
+# 2.5 - (Title)
+
+Contributors: Adam Smith
+# 2.6 - (Title)
+
+Contributors: Adam Smith
