@@ -18,24 +18,24 @@ Agenda: (will edit soon)
 
 ***
 
-# 2.1 - (Create Virtual Environment and Django project)
+# 2.1 - Create Virtual Environment and Django project
 
 Contributors: Zach Synder
 
-# 2.2 - (Create local git and github repository) 
+# 2.2 - Create local git and github repository
 
 Contributors: Aidan Meshberg
 
-# 2.3 - (Title)
+# 2.3 - Title
 
 
 Contributors: Alejandro Barragan
-# 2.4 - (Title)
+# 2.4 - Title
 
 Contributors: Justin Mannar
-# 2.5 - (Title)
+# 2.5 - Title
 
 Contributors: Adam Smith
-# 2.6 - (Title)
+# 2.6 - Title
 
-Contributors: Adam Smith
+Contributors: Zach Synder
