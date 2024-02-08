@@ -16,26 +16,20 @@ Asynchronous team check in schedule: Mon-Fri, expect response within 24 hours. I
 
 Agenda: 
 
-***
-
 # 2.1 - Create Virtual Environment and Django project
-
 Contributors: Zach Synder
 
 # 2.2 - Create local git and github repository
-
 Contributors: Aidan Meshberg
 
-# 2.3 - Title
-
-
+# 2.3 - Create portfolio app
 Contributors: Alejandro Barragan
-# 2.4 - Title
 
+# 2.4 - Define URL path and view
 Contributors: Justin Mannar
-# 2.5 - Title
 
+# 2.5 - Create HTML template
 Contributors: Adam Smith
-# 2.6 - Title
 
+# 2.6 - add static files
 Contributors: Zach Synder
