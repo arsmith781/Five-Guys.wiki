@@ -35,6 +35,7 @@ Navigate to your portfolio_app folder and create a folder called `templates`.
 Inside this `templates` folder create another folder called `portfolio_app`. 
 
 Inside the `portfolio_app` folder (the one inside templates) create a `base_template.html` and `index.html` file. Your file structure should be similar to the following
+
 <img width="229" alt="image" src="https://github.com/arsmith781/Five-Guys/assets/92188553/e3a89318-b062-45cf-a8c3-70bed639a205">
 
 Paste the following into `base_template.html`
