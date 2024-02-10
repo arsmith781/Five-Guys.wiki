@@ -125,6 +125,9 @@ Now run your server via: `python manage.py runserver`
 If the correct lines were deleted in `basetemplate.html` the server should look like the following
 ![image](https://github.com/arsmith781/Five-Guys/assets/92188553/06c8e5d4-14e6-496d-bc1e-f9989d11a493)
 
+> [!NOTE]
+> In the assignment a different screenshot is given. This is due to the given base_template.html having code to be implemented in section 2.6
+
 To version on the `sprint01` branch use the following git commands
 ```
 git checkout sprint01
