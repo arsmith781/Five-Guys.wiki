@@ -26,6 +26,29 @@ Contributors: Aidan Meshberg
 # 2.3 - Create portfolio app
 Contributors: Alejandro Barragan
 
+Activate your virtual environment using the py manage.py runserver command.
+
+Go into the django-portfolio directory and run the this command:
+django-admin startapp portfolio_app
+This will create a Django app inside your portfolio directory. I ran into an issue where the portfolio_app was being created inside the django-portfolio directory. I simply deleted the portfolio_app folder inside the django-portfolio directory and ran the command and it worked.
+
+Inside of the django_project settings.py file, make sure that the code inside the file looks like this:
+INSTALLED_APPS = [
+# ...
+   'django.contrib.auth',
+   'django.contrib.contenttypes',
+   'django.contrib.sessions',
+   'django.contrib.messages',
+   'Django.contrib.staticfiles',
+   # Add your app name here
+   'portfolio_app', 
+]
+# Add support for authenticating users
+AUTHENTICATION_BACKENDS = [
+   'django.contrib.auth.backends.ModelBackend',
+]
+
+
 # 2.4 - Define URL path and view
 Contributors: Justin Mannar
 
