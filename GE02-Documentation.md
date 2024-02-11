@@ -92,6 +92,11 @@ Paste the following into `base_template.html`
              <a class="nav-link active" aria-current="page" href="{% url 'index' %}">Home</a>
              <a class="nav-link" href="#">Menu 2</a>
              <a class="nav-link" href="#">Menu 3</a>
+             {% if user.is_authenticated %}
+               <a class="nav-link" href="{% url 'logout' %}?next={{ request.path }}">Logout {{user}}</a>
+             {% else %}
+               <a class="nav-link" href="{% url 'login' %}?next={{ request.path }}">Login</a>
+             {% endif %}
            </div>
          </div>
        </div>
@@ -108,27 +113,43 @@ Paste the following into `base_template.html`
 </html>
 ```
 
-Originally the html given included the following. The indicted lines should be removed from `base_template.html`
-```html
-...
-             <a class="nav-link active" aria-current="page" href="{% url 'index' %}">Home</a>
-             <a class="nav-link" href="#">Menu 2</a>
-             <a class="nav-link" href="#">Menu 3</a>
-<!--delete this ***************-->
-             {% if user.is_authenticated %}
-               <a class="nav-link" href="{% url 'logout' %}?next={{ request.path }}">Logout {{user}}</a>
-             {% else %}
-               <a class="nav-link" href="{% url 'login' %}?next={{ request.path }}">Login</a>
-             {% endif %}
-<!--delete this ***************-->
-          </div>
-         </div>
-       </div>
-     </nav>
+In addition to the instruction you must modify `portfolio/django_project/urls.py`
 
-...
+You must add `from django.contrib.auth import views as auth_views` in the import and `path('login/', auth_views.LoginView.as_view(), name='login'),` to the url patterns.
+
+in total it should look like this
+```python
+"""
+URL configuration for django_project project.
+
+The `urlpatterns` list routes URLs to views. For more information please see:
+    https://docs.djangoproject.com/en/5.0/topics/http/urls/
+Examples:
+Function views
+    1. Add an import:  from my_app import views
+    2. Add a URL to urlpatterns:  path('', views.home, name='home')
+Class-based views
+    1. Add an import:  from other_app.views import Home
+    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
+Including another URLconf
+    1. Import the include() function: from django.urls import include, path
+    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+"""
+from django.contrib import admin
+from django.urls import path, include
+from django.contrib.auth import views as auth_views
+
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path('', include('portfolio_app.urls')),
+    path('login/', auth_views.LoginView.as_view(), name='login'),
+]
+
 ```
-Without removing the indicted lines above my server produced this output
+
+
+Without adding the indicted lines above my server produced this output
 ![image](https://github.com/arsmith781/Five-Guys/assets/92188553/45059e29-2998-47e6-9c34-d8b52319509d)
 
 Next paste the following into `index.html`
@@ -146,8 +167,8 @@ Next paste the following into `index.html`
 ```
 Now run your server via: `python manage.py runserver`
 
-If the correct lines were deleted in `basetemplate.html` the server should look like the following
-![image](https://github.com/arsmith781/Five-Guys/assets/92188553/06c8e5d4-14e6-496d-bc1e-f9989d11a493)
+If the correct lines were added in `urls.py` the server should look like the following
+<img width="524" alt="image" src="https://github.com/arsmith781/Five-Guys/assets/92188553/0af387d3-f1b0-4dd2-bdbd-3a39347e2894">
 
 > [!NOTE]
 > In the assignment a different screenshot is given. This is due to the given base_template.html having code to be implemented in section 2.6
