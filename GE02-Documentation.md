@@ -32,8 +32,8 @@ Go into the django-portfolio directory and run the this command:
 django-admin startapp portfolio_app
 This will create a Django app inside your portfolio directory. I ran into an issue where the portfolio_app was being created inside the django-portfolio directory. I simply deleted the portfolio_app folder inside the django-portfolio directory and ran the command and it worked.
 
-Inside of the django_project 'settings.py file', make sure the contents of the file look like this:
-'''html
+Inside of the django_project `settings.py file`, make sure the contents of the file look like this:
+```html
 INSTALLED_APPS = [
 # ...
    'django.contrib.auth',
@@ -48,7 +48,7 @@ INSTALLED_APPS = [
 AUTHENTICATION_BACKENDS = [
    'django.contrib.auth.backends.ModelBackend',
 ]
-'''
+```
 
 # 2.4 - Define URL path and view
 Contributors: Justin Mannar
