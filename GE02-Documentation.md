@@ -19,6 +19,7 @@ Agenda:
 ***
 # 2.1 - Create Virtual Environment and Django project
 Contributors: Zach Snyder
+
 **Documentation provided in this section is based off Python 3.11.4 on a system running Windows 11, using command prompt as the terminal.**  
 
 First, ensure you have the correct version of python installed. This can be done by visiting python.org, going to the downloads tab, and finding the appropriate Python version and installer for your operating system. Download, run, and complete the setup.
