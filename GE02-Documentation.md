@@ -81,14 +81,29 @@ Start the Django server. This is straightforward if everything else is working t
 python manage.py runserver
 ```
 If the working directory was not altered as specified above, replace manage.py with the filepath to manage.py.
+The server should now be running.
 
+To check if the server is running, in a web browser try to load localhost:8000
+The page will load to a Django success splash screen if everything was successful to this point.
 
+Now we are going to create a file of what is installed. The current terminal will no longer allow you to interact with it by typing while the server is running. It is essentially a log for server information now. 
 
+Open a new terminal window, and change directory back to the portfolio(or the name of your virtual environment) directory that the virtual environment is stored in it. Again call the activation script as done previously in this tutorial, so this new terminal window is now an active command line interface with the virtual environment. 
 
+Run the following command to create a txt file of the installed services in the working directory:
+```html
+pip freeze > requirements.txt
+```
 
+This will create a txt file that can be viewed from the Portfolio directory. Mine looked like this:
+```html
+asgiref==3.7.2
+Django==4.2
+sqlparse==0.4.4
+tzdata==2024.1
+```
 
-
-
+The last step of this section is to set up the environment to be worked on within Visual Studio Code. For this step, all that is required is to open a new window of VS code, click on "Open Folder...", and navigate to the directory where the virtual environment is stored(Portfolio Directory if following this documentation.
 
 
 # 2.2 - Create local git and github repository
