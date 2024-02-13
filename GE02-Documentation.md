@@ -18,7 +18,78 @@ Agenda:
 
 ***
 # 2.1 - Create Virtual Environment and Django project
-Contributors: Zach Synder
+Contributors: Zach Snyder
+**Documentation provided in this section is based off Python 3.11.4 on a system running Windows 11, using command prompt as the terminal.**  
+
+First, ensure you have the correct version of python installed. This can be done by visiting python.org, going to the downloads tab, and finding the appropriate Python version and installer for your operating system. Download, run, and complete the setup.
+
+To ensure the system is using the desired version of Python, type the command:
+```html
+python --version
+```
+This will display the current running version of python so you can ensure the correct version was installed, and no newer version is present and taking priority.
+
+Using the following commands, create a directory which will store the virtual environment:
+```html
+mkdir <directory name> #this will create a subdirectory with the name specified in the current working directory
+
+cd <directory name> #this will change the current working directory to the specified directory. The argument can also be a directory path.
+```
+
+The directory name I chose was "Portfolio". This name can be any name. Using the Portfolio directory name, the commands for this step would be:
+```html
+mkdir Portfolio
+cd Portfolio
+```
+
+Now Create the virtual environment. Creating a virtual environment with Python is a built in feature for version 3+. The command to create the virtual environment is:
+```html
+python -m venv <environment name>
+```
+I used the name djvenv for Django virtual environment. The command was:
+```html
+python -m venv djvenv
+```
+
+In that directory is a file that will activate the virtual environment in the current terminal. From the current working (Portfolio) directory, in djvenv\Scripts there are activation script(s) based on the operating system being used. For windows, there is a script for powershell and a script for command prompt. Activate using the correct command for the terminal being used:
+```html
+djvenv\Scripts\activate.bat #command prompt
+djvenv\Scripts\Activate.ps1 #PowerShell
+```
+*Note: if the virtual environment was named something else, substitute that in for djvenv
+
+The next step is to install Django into this virtual environment. This tutorial uses version 4.2, leave out the "==version#" argument to install the latest version of Django. Run the command:
+```html
+pip install Django==4.2
+```
+You may be prompted to upgrade pip. The terminal will print the command to use to upgrade pip if it is available. The command in my case was:
+```html
+python.exe -m pip install --upgrade pip
+```
+
+Start the Django project. This is done by running this command in the activated virtual environment terminal:
+```html
+django-admin startproject django_project
+```
+
+This makes a subdirectory in portfolio called django_project, which is not necessary. To clean this up and avoid messy nested subdirectories, the contents of django_project can be moved into the parent directory(Portfolio if following this documentation), and the django_project directory automatically created can now be removed. 
+
+**This step is optional, however this documentation performed this step, so in order to follow commands for the rest of this section the user will have to find and specify the file path relative to the working directory. If this step is skipped, everything will still work, however the commands in this documentation will not work without modification.
+
+Start the Django server. This is straightforward if everything else is working to this point, use the command:
+```html
+python manage.py runserver
+```
+If the working directory was not altered as specified above, replace manage.py with the filepath to manage.py.
+
+
+
+
+
+
+
+
+
 
 # 2.2 - Create local git and github repository
 Contributors: Aidan Meshberg
