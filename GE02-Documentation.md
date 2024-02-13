@@ -94,6 +94,29 @@ If the working directory was not altered as specified above, replace manage.py w
 # 2.2 - Create local git and github repository
 Contributors: Aidan Meshberg
 
+Repostory setup
+
+First thing, go to your prefered version of GitHub, and make a new repostory
+Call it whatever you want
+initialize the repository
+add a file to the repository (read me normally) so you can make sure it has something in there
+comit read me
+make a folder on your desktop to link repostory to
+go to cmd and cd into that folder
+do "git init" when cd'ed into the folder
+then do "git remote add origin URL" where the url is the repostory URL
+you can add a test file to test commit to make sure it was done correctly
+
+Git ignore
+
+go to cmd, where the linked repostory is
+touch .gitignore
+add whatever you want to ignore into the file
+then commit to main
+
+
+
+
 # 2.3 - Create portfolio app
 Contributors: Alejandro Barragan
 
