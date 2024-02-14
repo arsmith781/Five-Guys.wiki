@@ -176,7 +176,60 @@ path('', include('portfolio_app.urls')),
 ```
 I am pretty sure my file looked almost like this before I copied and pasted, but just to be sure the full code is supplied. 
 
-Next, 
+Next, adjust your portfolio_app/views.py file so that it looks like the following:
+```html
+from django.shortcuts import render
+from django.http import HttpResponse
+# Create your views here.
+def index(request):
+
+# Render the HTML template index.html with the data in the context variable.
+   return HttpResponse('home page')
+```
+
+Once this is done, create a urls.py file, located in your portfolio_app folder, and write the following code inside:
+```html
+from django.urls import path
+from . import views
+
+urlpatterns = [
+#path function defines a url pattern
+#'' is empty to represent based path to app
+# views.index is the function defined in views.py
+# name='index' parameter is to dynamically create url
+# example in html <a href="{% url 'index' %}">Home</a>.
+path('', views.index, name='index'),
+]
+```
+At this point, you are ready to start the virtual environment up; run this command:
+```html
+python manage.py runserver
+```
+I was on windows, so this command did not work for me. I had to go into my djvenv folder through command line, and then run the command:
+```html
+.\Scripts\Activate.ps1
+```
+Assuming everything has worked correctly and the environment is running, you can start the server. type the following into the search bar on google (or some engine):
+```html
+http://127.0.0.1:8000/
+```
+
+when you go to the directed page, you should see a blank screen with "home page" in the upper left corner. 
+If you see that, congrats you're almost there!
+
+The next step is to go back to your IDE and edit the portfolio_app/views.py with the following code:
+```html
+from django.shortcuts import render
+from django.http import HttpResponse
+# Create your views here.
+def index(request):
+# Render index.html
+return render( request, 'portfolio_app/index.html')
+```
+
+Now reopen your server by typing in the code from above (http://127.0.0.1:8000/) and you should see a new page with some errors. We will fix fix that error in the next section. 
+
+Now be sure to version your code by pushing your changes to sprint01 on github, and you are done with this section. 
 
 # 2.5 - Create HTML template
 Navigate to your portfolio_app folder and create a folder called `templates`. 
