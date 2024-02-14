@@ -163,6 +163,21 @@ AUTHENTICATION_BACKENDS = [
 # 2.4 - Define URL path and view
 Contributors: Justin Mannar
 
+Inside of your IDE (VS code in my case), navigate to your Django_project urls.py file and copy paste the following code into the file:
+
+```html
+from django.contrib import admin
+from django.urls import path, include
+urlpatterns = [
+path('admin/', admin.site.urls),
+#connect path to portfolio_app urls
+path('', include('portfolio_app.urls')),
+]
+```
+I am pretty sure my file looked almost like this before I copied and pasted, but just to be sure the full code is supplied. 
+
+Next, 
+
 # 2.5 - Create HTML template
 Navigate to your portfolio_app folder and create a folder called `templates`. 
 
