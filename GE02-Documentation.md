@@ -232,6 +232,8 @@ Now reopen your server by typing in the code from above (http://127.0.0.1:8000/)
 Now be sure to version your code by pushing your changes to sprint01 on github, and you are done with this section. 
 
 # 2.5 - Create HTML template
+
+Contributors: Adam Smith
 Navigate to your portfolio_app folder and create a folder called `templates`. 
 
 Inside this `templates` folder create another folder called `portfolio_app`. 
@@ -361,8 +363,6 @@ If desired push to the branch via
 ```
 git push --set-upstream origin sprint01
 ```
-
-Contributors: Adam Smith
 
 # 2.6 - add static files
 Contributors: Zach Synder
