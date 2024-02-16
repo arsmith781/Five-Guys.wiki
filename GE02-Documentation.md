@@ -364,5 +364,80 @@ If desired push to the branch via
 git push --set-upstream origin sprint01
 ```
 
-# 2.6 - add static files
-Contributors: Zach Synder
+# 2.6 - Add Static Files
+Contributors: Zach Snyder
+
+The last step we are going to do is add a static file(an image) to be displayed on the website.
+
+First we need to create a directory to store them. Create a directory inside of the portfolio_app directory named `static`. Then create a directory inside of the static directory named `images`. Inside of that directory we are going to place our image. To follow this tutorial, use the following image:
+
+[image download](https://brand.uccs.edu/sites/g/files/kjihxj1416/files/inline-images/uccs-signature-email.gif)
+
+Now we need to update the settings file inside `django_project` so the static files can be located.
+
+At the top of the settings file, add the line `import os`
+
+That line of code should be added above the line that says `from pathlib import Path`
+
+Next scroll down to the line of code in settings.py that says `STATIC_URL = 'static/'`
+
+Add these lines of code below that line:
+```html
+STATICFILES_DIRS = [
+os.path.join(BASE_DIR, 'static')
+]
+
+MEDIA_URL = '/images/'
+```
+
+The first few lines of settings.py should now look like this:
+![image](https://github.com/arsmith781/Five-Guys/assets/98509437/dd55bdd1-4593-42b6-bafa-dbfb42f95c51)
+
+And the last few should look like this:
+![image](https://github.com/arsmith781/Five-Guys/assets/98509437/6f24f93f-5813-472f-a169-e860a6352d46)
+
+**Note: These next steps will explain how to edit the base template file to display the picture at the top of the website, however if you copied the code from section 2.5 that code is already included in the base template file.**
+
+Open the `base_template.html` file located in the `templates\portfolio_app` directory.
+
+Make sure to put the line of code `{% load static %}` at the top of the file.
+
+If there is a line `<a class="navbar-brand" href="#">Navbar</a>` in the navbar part of your code, replace it with the following:
+```html
+ <img src="{% static 'images/uccs_logo.gif' %}">
+```
+
+The image should now be up and visible on the website! Make sure the server is running (use `python manage.py runserver` in your terminal that is activated in your virtual environment if it is not), and navigate to the following address in a web browser: [ http://127.0.0.1:8000]( http://127.0.0.1:8000)
+
+You should be able to see the website with the text from before and now with the logo we have added. Mine looked like this:
+![image](https://github.com/arsmith781/Five-Guys/assets/98509437/5d29c998-4f27-497c-9502-8f3f7529e3d7)
+
+All that is left to do is version the code.
+
+Make sure you are in the sprint01 branch by running `git checkout sprint01`
+
+Use `git status` to look at the files that were changed that are not currently being tracked
+
+Use `git add [file name]` to add the files you want to commit. 
+
+Use `git commit -m "name"` to label and commit your changes
+
+Run `git push origin sprint01` to push these changes to the remote repository.
+
+Switch back to the main branch, run `git checkout main`
+
+Merge the changes from sprint01 using `git merge sprint01`
+
+*Note! I ran into trouble here. I had two files that were binary files git could not merge. This was because I forgot to include the path where these files were located in my `python.gitignore` file. I used `git rm --cached [file path]` to remove these files from the tracked files list. 
+
+Another issue I ran into was trying to merge with uncommited changes on main. Simply run `git commit` if you receive this error.
+
+We wanted to tag this version as GE02, so do that using the command `git tag GE02`
+
+Now all we have to do is push the updated main branch to the remote repository. Run `git push origin main` 
+
+You have now pushed your working django website files into the remote repository tagged GE02. Congratulations if you were able to get everything up and working!
+
+
+
+
