@@ -234,6 +234,7 @@ Now be sure to version your code by pushing your changes to sprint01 on github, 
 # 2.5 - Create HTML template
 
 Contributors: Adam Smith
+
 Navigate to your portfolio_app folder and create a folder called `templates`. 
 
 Inside this `templates` folder create another folder called `portfolio_app`. 
