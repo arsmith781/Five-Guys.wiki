@@ -439,6 +439,21 @@ Now all we have to do is push the updated main branch to the remote repository. 
 
 You have now pushed your working django website files into the remote repository tagged GE02. Congratulations if you were able to get everything up and working!
 
+***
+
+# Retrospective
+What went well
+
+1. Communication was good
+2. Documentation was thorough and easy to follow
+3. Debugging was fast and helped out
+
+What to improve
+
+1. Pinging on discord for when to meet
+
+We will commit to pinging people when meeting times/places are decided or if they have a question for a group. 
+
 
 
 
