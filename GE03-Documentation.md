@@ -21,19 +21,19 @@ Agenda:
 Objective: Set Up Models, Database, and Admin Panel
 
 # Version Control
-Contributors:
+Contributors: Aidan
 
 
 # Set Up Database and Migrations
-Contributors:
+Contributors: Zach
 
 # Create SuperUser and Login to Admin Panel
-Contributors:
+Contributors: Alejandro
 
 
 # Create Student Model
-Contributors: 
+Contributors: Adam
 
 
 # Update Student Model
-Contributors:
+Contributors: Justin
