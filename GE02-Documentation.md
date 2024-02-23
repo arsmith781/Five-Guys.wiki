@@ -110,25 +110,25 @@ The last step of this section is to set up the environment to be worked on withi
 # 2.2 - Create local git and github repository
 Contributors: Aidan Meshberg
 
-Repostory setup
+Repository setup
 
-First thing, go to your prefered version of GitHub, and make a new repostory
-Call it whatever you want
-initialize the repository
-add a file to the repository (read me normally) so you can make sure it has something in there
-comit read me
-make a folder on your desktop to link repostory to
-go to cmd and cd into that folder
-do "git init" when cd'ed into the folder
-then do "git remote add origin URL" where the url is the repostory URL
+First thing, go to your preferred version of GitHub, and make a new repository.
+Call it whatever you want, and
+initialize the repository.
+Add a file to the repository (read me normally) so you can make sure it has something in there,
+comit the read me.
+Make a folder on your desktop to link repository to, then
+go to cmd and cd into that folder and then
+do "git init" when cd'ed into the folder.
+After do "git remote add origin URL" where the url is the repository URL
 you can add a test file to test commit to make sure it was done correctly
 
 Git ignore
-
-go to cmd, where the linked repostory is
-touch .gitignore
+There are two ways to do a gitignore. One is to have github make the default gitignore for whatever language you want (Python for us). The other is to
+go to cmd, where the linked repostory is.
+Then "touch .gitignore", and
 add whatever you want to ignore into the file
-then commit to main
+then commit it to main
 
 
 
