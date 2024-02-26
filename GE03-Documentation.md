@@ -29,6 +29,10 @@ Contributors: Zach
 
 # Create SuperUser and Login to Admin Panel
 Contributors: Alejandro
+When trying to navigate to the admin panel of the website, it will prompt you to enter a username and password. We do not have that yet so lets create a superuser. In your command prompt, type in:
+```html
+py manage.py createsuperuser
+```
 
 
 # Create Student Model
