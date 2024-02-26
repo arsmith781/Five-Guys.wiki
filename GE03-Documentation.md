@@ -39,6 +39,7 @@ py manage.py runserver
 ```
 Access the admin panel with the URL: http://127.0.0.1:8000/admin/
 ![image](https://github.com/arsmith781/Five-Guys/assets/112032458/305e3182-fee8-408d-bb36-28b4b3920cb4)
+
 You will enter the credentials you created when you ran the createsuperuser command.
 
 
