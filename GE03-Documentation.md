@@ -33,6 +33,13 @@ When trying to navigate to the admin panel of the website, it will prompt you to
 ```html
 py manage.py createsuperuser
 ```
+You will be prompted to enter a username, email, and a strong password. Now restart the server by typing in:
+```html
+py manage.py runserver
+```
+Access the admin panel with the URL: http://127.0.0.1:8000/admin/
+![image](https://github.com/arsmith781/Five-Guys/assets/112032458/305e3182-fee8-408d-bb36-28b4b3920cb4)
+You will enter the credentials you created when you ran the createsuperuser command.
 
 
 # Create Student Model
