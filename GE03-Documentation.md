@@ -21,7 +21,7 @@ Agenda:
 Objective: Set Up Models, Database, and Admin Panel
 
 # Version Control
-Contributors: Aidan
+Contributors: Aidan<br>
 Let's not lie, this is very easy. First; go to your main branch on whatever you use for command line (git bash, windows PowerShell, etc.), make sure it says "main" and not "master" to ensure you're in the right place. Second, run the command 
 ```html
 git branch GE03
