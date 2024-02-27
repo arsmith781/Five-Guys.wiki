@@ -41,14 +41,16 @@ git merge GE03
  to merge your branch into main, you can use 
 ```html
 git add
-``` for conflicting files, which no one here should have, and then finalize the merge with 
+``` 
+for conflicting files, which no one here should have, and then finalize the merge with 
 ```html
 git commit
 ``` 
 To actually do the merge you do 
 ```html
 git push origin main
-``` and let it update files. At this point, it's not too hard as we've done it already, and also that it's 5 commands in total, git; branch, checkout, merge, commit, and push origin
+``` 
+and let it update files. At this point, it's not too hard as we've done it already, and also that it's 5 commands in total, git; branch, checkout, merge, commit, and push origin
 
 # Set Up Database and Migrations
 Contributors: Zach
