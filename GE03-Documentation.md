@@ -22,7 +22,8 @@ Objective: Set Up Models, Database, and Admin Panel
 
 # Version Control
 Contributors: Aidan
-
+Let's not lie, this is very easy. First; go to your main branch on whatever you use for command line (git bash, windows PowerShell, etc.), make sure it says "main" and not "master" to ensure you're in the right place. Second, run the command "git branch GE03", where GE03 is what the new branch will be called, you can call it whatever so long as you know what it is. Third, to switch to this branch, run the command "git checkout GE03". 
+After you've made changes and you're ready to merge, use "git checkout main" to go back to main, then use "git merge GE03" to merge your branch into main, you can use "git add" for conflicting files, which no one here should have, and then finalize the merge with "git commit". To actually do the merge you do "git push origin main" and let it update files. At this point, it's not too hard as we've done it already, and also that it's 5 commands in total, git; branch, checkout, merge, commit, and push origin
 
 # Set Up Database and Migrations
 Contributors: Zach
