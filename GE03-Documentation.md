@@ -74,6 +74,79 @@ You will enter the credentials you created when you ran the createsuperuser comm
 # Create Student Model
 Contributors: Adam
 
+In `portfolio_app/models.py` add/paste the following code for a Student model. 
+
+```python
+class Student(models.Model):
+
+    # List of choices for major value in database, human readable name
+    MAJOR = (
+        ('CSCI-BS', 'BS in Computer Science'),
+        ('CPEN-BS', 'BS in Computer Engineering'),
+        ('BIGD-BI', 'BI in Game Design and Development'),
+        ('BICS-BI', 'BI in Computer Science'),
+        ('BISC-BI', 'BI in Computer Security'),
+        ('CSCI-BA', 'BA in Computer Science'),
+        ('DASE-BS', 'BS in Data Analytics and Systems Engineering')
+        )
+    name = models.CharField(max_length=200)
+    email = models.CharField("UCCS Email", max_length=200)
+    major = models.CharField(max_length=200, choices=MAJOR, blank=True)
+```
+
+This will add a "Student" model template for the database to access. For this access to happen you need to do some migration via the following commands
+
+```
+python manage.py makemigrations
+python manage.py migrate
+```
+
+The first command will prep the database for migrations to occur while the second command will add the migration to the database. 
+
+In order for the new model to be seen on the database you must first "register" the model with `portfolio_app/admin.py` this is done via the following code.
+
+```python 
+from django.contrib import admin
+from .models import Student, Project, Portfolio
+
+# Register your models here.
+admin.site.register(Student)
+```
+Now the admin site will be able to find the Student table in the database as per the following screenshot.
+
+<img width="340" alt="image" src="https://github.com/arsmith781/Five-Guys/assets/92188553/6817c1d4-0f53-4dca-a55f-15b9e23f6fd8">
+
+When you try to add a student the "major" field will not be required. This is due to the `blank=True` parameter within the major variable. To make the major required simply delete this as the default for blank is False. After doing so attempting to add a student with blank fields will result in the following. 
+
+<img width="468" alt="image" src="https://github.com/arsmith781/Five-Guys/assets/92188553/6643b647-888d-4f49-a6ce-52c37a901572">
+
+Currently when viewing the student database individual students appear as `Student object (1)`. This is not that informative to view so let's change that. To do so override the __str__ method in the Student class in models.py. Add the following method to view students by name.
+
+```python
+    def __str__(self):
+        return self.name
+```
+
+After doing so the database now appears as 
+
+<img width="468" alt="image" src="https://github.com/arsmith781/Five-Guys/assets/92188553/02c55b48-ebfd-4723-bcbb-b8023a35b301">
+
+In the future, we need to be able to reference where a specific student is inside a database (resource path). To add this functionality add the get_abolute_url() method to the student. This method also needs the following library
+
+```python
+from django.urls import reverse
+```
+
+And then add this method
+```python
+    def get_absolute_url(self):
+        return reverse('portfolio-detail', args=[str(self.id)])
+```
+
+This function reverses the URL of an individual student object (via its database ID) and then returns it. It also adds the `View On Site` button to the server (currently does nothing). This button looks like this. 
+
+<img width="468" alt="image" src="https://github.com/arsmith781/Five-Guys/assets/92188553/2f3e5430-7c5b-4ef0-9285-568618d4b4e5">
+
 
 # Update Student Model
 Contributors: Justin
