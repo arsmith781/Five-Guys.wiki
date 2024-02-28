@@ -54,6 +54,24 @@ and let it update files. At this point, it's not too hard as we've done it alrea
 
 # Set Up Database and Migrations
 Contributors: Zach
+This program will be done using Django's default SQLite Database.
+
+You will need some way of viewing the database. This documentation used the "SQLite Viewer" extension in Visual Studio Code.
+
+Activate the virtual environment that currently holds your project. Navigate to GE02 Documentation on the right side of this page for more information about this step.
+
+Run the command 
+```html
+python manage.py migrate
+``` 
+
+You can check that you successfully set up and migrated the database by running the command 
+
+```html
+python manage.py runserver
+``` 
+
+And ensuring there are no warnings about unapplied migrations when the server is started.
 
 # Create SuperUser and Login to Admin Panel
 Contributors: Alejandro<br>
