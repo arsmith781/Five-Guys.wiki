@@ -200,9 +200,23 @@ class Project(models.Model):
         return reverse('student-detail', args=[str(self.id)])
 ```
 
-Once you have these models done, make sure to migrate your changes to the portfolio app and/or your server. In order to do this, follow the following commands:
+Once you have these models done, make sure to migrate your changes to the portfolio app and/or your server. In order to do this, do the following commands in command line:
 
-Also, remember to not have your server running while doing these commands. I am unsure if you will hurt something while migrating but a resource I viewed said to close the server and then migrate. I believe for smaller changes, you can make the changes and then just reload the server, but I am not completely sure on that part. 
+Also, be sure that your admin.py file has each model imported and registered so that the migrations go through smoothly. Once you have everything imported/registered, your admin.py should look something like this:
+```
+from django.contrib import admin
+from .models import Student
+from .models import Project
+from .models import Portfolio
+
+# Register your models here.
+
+admin.site.register(Student)
+admin.site.register(Project)
+admin.site.register(Portfolio)
+```
+Now we can run the following commands to make the migrations. 
+
 ```
 python manage.py makemigrations
 ```
@@ -213,5 +227,9 @@ python manage.py migrate
 ```
 This will actually migrate your changes 
 ```
+
+From there, start your server and be sure to got to ```http://127.0.0.1:8000/admin``` (pretty sure it is the exact same line for everyone but if not just do the same URL you usually use to access your server). 
+
+Once your changes are migrated, you are good to go!
 
  
