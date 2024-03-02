@@ -168,3 +168,50 @@ This function reverses the URL of an individual student object (via its database
 
 # Update Student Model
 Contributors: Justin
+
+Now that you have your student model working, it is time to update it with some other models and relationships between them! First, you will need to enter models.py and create a model for "portfolio" and a model for "Project". I found that, later when we are doing relationships, it is necessary to have the "Portfolio" model first and above the other 2 so that they can use Portfolio in them. Once you are ready, your "Portfolio" model could look like:
+
+```
+class Portfolio(models.Model):
+    title = models.CharField(max_length=200)
+    email = models.CharField(max_length=200)
+    is_Active = models.BooleanField(default = False)
+    about = models.CharField(max_length=200, null=True, blank = True)
+
+    def __str__(self):
+        return self.title
+    
+    def get_absolute_url(self):
+        return reverse('student-detail', args=[str(self.id)])
+```
+
+And your "Project" model could look like:
+```
+class Project(models.Model):
+    title = models.CharField(max_length=200, null = True)
+    description = models.CharField(max_length=200, null = True,)
+    portfolio = models.ForeignKey(Portfolio, null = True, on_delete = models.CASCADE)
+    #one to many foreign key call goes here relating Portfolio and Project class
+
+    def __str__(self):
+        return self.title
+    
+    def get_absolute_url(self):
+        return reverse('student-detail', args=[str(self.id)])
+```
+
+Once you have these models done, make sure to migrate your changes to the portfolio app and/or your server. In order to do this, follow the following commands:
+
+Also, remember to not have your server running while doing these commands. I am unsure if you will hurt something while migrating but a resource I viewed said to close the server and then migrate. I believe for smaller changes, you can make the changes and then just reload the server, but I am not completely sure on that part. 
+```
+python manage.py makemigrations
+```
+This will make it so that any migration edits you have at the moment are ready to migrate
+
+```
+python manage.py migrate
+```
+This will actually migrate your changes 
+```
+
+ 
