@@ -226,7 +226,6 @@ This will make it so that any migration edits you have at the moment are ready t
 python manage.py migrate
 ```
 This will actually migrate your changes 
-```
 
 From there, start your server and be sure to got to ```http://127.0.0.1:8000/admin``` (pretty sure it is the exact same line for everyone but if not just do the same URL you usually use to access your server). 
 
