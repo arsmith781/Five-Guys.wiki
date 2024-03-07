@@ -35,9 +35,7 @@ If you get the following error:
 
 <img width="640" alt="image" src="https://github.com/arsmith781/Five-Guys/assets/92188553/b72073c8-498d-4aaa-a7a3-2a859b837f84">
 
-Make sure bootstrap was installed in `djvenv` as a santity check you can also add bootstrap to `venv`
-<img width="640" alt="image" src="https://github.com/arsmith781/Five-Guys/assets/92188553/a97ea635-a280-4305-854f-50b9a80e0313">
+Make sure bootstrap was installed in `djvenv` and it's `django_bootstrap5` in settings. NOTE: the error may say dash but do underscore
 
-<img width="640" alt="image" src="https://github.com/arsmith781/Five-Guys/assets/92188553/7ee1c9fe-82de-4bbf-afd1-2c8ed48ae4ff">
 
  
