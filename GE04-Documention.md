@@ -38,4 +38,19 @@ If you get the following error:
 Make sure bootstrap was installed in `djvenv` and it's `django_bootstrap5` in settings. NOTE: the error may say dash but do underscore
 
 
+# Bootstrap 5 for windows
+Contributors: Zach Snyder
+
+#Display home page of active portfolios, Display portfolio details, Display project list
+Contributors: Justin Mannar
+
+#Display project detail, Display student list, Display Student details
+Contributors: Alejandro Barragan
+
+#Form to update portfolio, Form to create/update/delete project, Form to delete project
+Contributors: Aidan Meshberg
+
+
+
+
  
