@@ -44,6 +44,78 @@ Contributors: Zach Snyder
 # Display home page of active portfolios, Display portfolio details, Display project list
 Contributors: Justin Mannar
 
+                (Display home page of active portfolios)
+
+Before you start this section and anything after, make sure you make migrations. I thought I had, but I was wrong and it took me a long time get it all working. In hindsight, it was probably working a while before, but not having the migrations were messing it up.
+
+Remember that the commands for that are : 
+```
+python manage.py makemigrations
+```
+
+followed by : 
+```
+python manage.py migrate
+```
+
+Once you have done this, or you are sure that you migrated since your last changes, continue onto the next steps
+
+add code to your views.py so that it looks like this:
+```
+from django.shortcuts import render
+from django.http import HttpResponse
+from .models import *
+
+# Create your views here.
+def index(request):
+
+# Render the HTML template index.html with the data in the context variable.
+    studentActivePortfolios = Student.objects.select_related('portfolio').all().filter(portfolio__is_Active=True)
+    print("Active portfolio query set:", studentActivePortfolios)
+    return render(request, 'portfolio_app/index.html', {'studentActivePortfolios': studentActivePortfolios})
+  # return render( request, 'portfolio_app/index.html')
+```
+
+If you want to create a new view (I made one for my portfolios but ended up not using it), do the following in your urls.py
+```
+from django.urls import path
+from . import views
+
+urlpatterns = [
+#path function defines a url pattern
+#'' is empty to represent based path to app
+# views.index is the function defined in views.py
+# name='index' parameter is to dynamically create url
+# example in html <a href="{% url 'index' %}">Home</a>.
+    path('', views.index, name='index'),
+    path('testing', views.Portfolio, name = 'portfolio'),
+]
+```
+
+At this point, you can edit your index.html file to look like this:
+```
+<!-- inherit from base.html-->
+{% extends "portfolio_app/base_template.html" %}
+
+<!-- Replace block content in base_template.html -->
+{% block content %}
+<h1>Computer Science Portfolios</h1>
+
+<h2>More to come from Justin!</h2>
+
+    <ul class="list-group">
+        {% for i in studentActivePortfolios %} 
+            <li class="list-group-item">Name: {{ i.name }} 
+                <p><strong>Portfolio:{{ i.portfolio.title }} 
+              
+                </strong></p> 
+            </li> 
+        {% endfor %} 
+    </ul>  
+{% endblock %}
+```
+Once this is done, save your code and refresh your server, and you should see the students with an active portfolio
+
 # Display project detail, Display student list, Display Student details
 Contributors: Alejandro Barragan
 
