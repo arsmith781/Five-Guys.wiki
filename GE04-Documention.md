@@ -142,8 +142,41 @@ class StudentForm(ModelForm):
         fields = ('name', 'email', 'major')
 ```
 
-Display Student List:
+We also need to modify our urls.py and views.py file. First update the views.py file to include the following:
+```
+class StudentListView(generic.ListView):
+    model = Student
 
+class StudentDetailView(generic.DetailView):
+    model = Student
+```
+After that update the urls.py file to include the following:
+```
+    path('students/', views.StudentListView.as_view(), name='student'),
+    path('student/<int:pk>', views.StudentDetailView.as_view(), name='student-detail'),
+```
+
+Display Student List:
+Now we need to make an html template to display all of the students registered. Inside of the templates folder in portfolio_app, create a new html file called student_list.html. Inside of that file, it should have the following code:
+```html
+{% extends 'portfolio_app/base_template.html' %}
+
+{% block content %}
+<h1> Student List </h1>
+{% if student_list %}
+<ul>
+    {% for student in student_list %}
+    <li>
+        <a href="{{ student.get_absolute_url }}">{{ student.name }}</a>
+    </li>
+
+    {% endfor %}
+</ul>
+{% else %}
+<p> There are no students registered. </p>
+{% endif %}
+{% endblock %}
+```
 
 # Form to update portfolio, Form to create/update/delete project, Form to delete project
 Contributors: Aidan Meshberg
