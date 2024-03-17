@@ -118,6 +118,7 @@ Once this is done, save your code and refresh your server, and you should see th
 
 # Display project detail, Display student list, Display Student details
 Contributors: Alejandro Barragan
+
 Before we continue to do any of this, we need to create a file inside of our portfolio app. Inside the portfolio_app folder, create a forms.py file. Inside the file the following should be typed in:
 ```
 from django.forms import ModelForm
