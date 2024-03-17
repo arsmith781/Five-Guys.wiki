@@ -157,8 +157,8 @@ After that update the urls.py file to include the following:
 ```
 
 Display Student List:
-Now we need to make an html template to display all of the students registered. Inside of the templates folder in portfolio_app, create a new html file called student_list.html. Inside of that file, it should have the following code:
-```html
+Now we need to make an html template to display all registered students. Inside the templates folder in portfolio_app, create a new HTML file called student_list.html. Inside of that file, it should have the following code:
+```HTML
 {% extends 'portfolio_app/base_template.html' %}
 
 {% block content %}
@@ -177,6 +177,26 @@ Now we need to make an html template to display all of the students registered. 
 {% endif %}
 {% endblock %}
 ```
+
+This will then display all of the students that are registered to the database.
+
+Display Student details:
+
+In order to display student details, we need to create another HTML template. Inside of the templates folder in the Portfolio_app directory, create a new HTML template called student_details.html. Inside of that file should include the following code:
+```html
+{% extends 'portfolio_app/base_template.html' %}
+
+{% block content %}
+
+<h1> Student: {{ student.name }} </h1>
+
+<p><strong>Email:</strong> {{ student.email }}</p>
+<p><strong>Major:</strong> {{ student.major }}</p>
+<p><strong>Portfolio:<a href="{{ student.portfolio.get_absolute_url }}">{{ student.portfolio.title }} </a>
+
+{% endblock %}
+```
+This will then show the major, email, and a link to the student's portfolio.
 
 # Form to update portfolio, Form to create/update/delete project, Form to delete project
 Contributors: Aidan Meshberg
