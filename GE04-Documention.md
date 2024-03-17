@@ -118,6 +118,31 @@ Once this is done, save your code and refresh your server, and you should see th
 
 # Display project detail, Display student list, Display Student details
 Contributors: Alejandro Barragan
+Before we continue to do any of this, we need to create a file inside of our portfolio app. Inside the portfolio_app folder, create a forms.py file. Inside the file the following should be typed in:
+```
+from django.forms import ModelForm
+from .models import Project, Portfolio, Student
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import User
+
+class ProjectForm(ModelForm):
+    class Meta:
+        model = Project
+        fields = ('title', 'description',)
+
+class PortfolioForm(ModelForm):
+    class Meta:
+        model = Portfolio
+        fields = ('title', 'contact_email', 'is_active', 'about')
+
+class StudentForm(ModelForm):
+    class Meta:
+        model = Student
+        fields = ('name', 'email', 'major')
+```
+
+Display Student List:
+
 
 # Form to update portfolio, Form to create/update/delete project, Form to delete project
 Contributors: Aidan Meshberg
