@@ -119,6 +119,35 @@ Once this is done, save your code and refresh your server, and you should see th
 # Display project detail, Display student list, Display Student details
 Contributors: Alejandro Barragan
 
+Display project detail:
+
+In order to display the project details inside of the portfolio, we need to create a certain view. Inside the views.py file, make sure to have this line of code in there:
+```html
+class ProjectListView(generic.ListView):
+    model = Project
+```
+
+After that we need to create a HTML template called portfolio_detail.html. Inside of that file, the following code should be inserted:
+```html
+{% extends 'portfolio_app/base_template.html' %}
+
+{% block content %}
+<h1> Projects </h1>
+{% if project_list %}
+<ul>
+    {% for project in project_list %}
+    <li>
+        <a href="{% url 'project-detail' project.pk %}">{{ project.title }}</a>
+    </li>
+
+    {% endfor %}
+</ul>
+{% else %}
+<p> There are no projects registered. </p>
+{% endif %}
+{% endblock %}
+```
+
 Before we continue to do any of this, we need to create a file inside of our portfolio app. Inside the portfolio_app folder, create a forms.py file. Inside the file the following should be typed in:
 ```
 from django.forms import ModelForm
