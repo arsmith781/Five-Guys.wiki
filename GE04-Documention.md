@@ -153,41 +153,13 @@ After that, add the following line of code to your urls.py file:
     path('projects/', views.ProjectListView.as_view(), name='project'),
 ```
 
-Before we continue to do any of this, we need to create a file inside of our portfolio app. Inside the portfolio_app folder, create a forms.py file. Inside the file the following should be typed in:
-```
-from django.forms import ModelForm
-from .models import Project, Portfolio, Student
-from django.contrib.auth.forms import UserCreationForm
-from django.contrib.auth.models import User
-
-class ProjectForm(ModelForm):
-    class Meta:
-        model = Project
-        fields = ('title', 'description',)
-
-class PortfolioForm(ModelForm):
-    class Meta:
-        model = Portfolio
-        fields = ('title', 'contact_email', 'is_active', 'about')
-
-class StudentForm(ModelForm):
-    class Meta:
-        model = Student
-        fields = ('name', 'email', 'major')
-```
-
-We also need to modify our urls.py and views.py file. First update the views.py file to include the following:
+We need to modify our urls.py and views.py file. First update the views.py file to include the following:
 ```
 class StudentListView(generic.ListView):
     model = Student
 
 class StudentDetailView(generic.DetailView):
     model = Student
-```
-After that update the urls.py file to include the following:
-```
-    path('students/', views.StudentListView.as_view(), name='student'),
-    path('student/<int:pk>', views.StudentDetailView.as_view(), name='student-detail'),
 ```
 
 Display Student List:
@@ -231,6 +203,12 @@ In order to display student details, we need to create another HTML template. In
 {% endblock %}
 ```
 This will then show the major, email, and a link to the student's portfolio.
+
+After that update the urls.py file to include the following:
+```
+    path('students/', views.StudentListView.as_view(), name='student'),
+    path('student/<int:pk>', views.StudentDetailView.as_view(), name='student-detail'),
+```
 
 # Form to update portfolio, Form to create/update/delete project, Form to delete project
 Contributors: Aidan Meshberg
