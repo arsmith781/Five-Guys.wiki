@@ -148,6 +148,11 @@ After that we need to create a HTML template called portfolio_detail.html. Insid
 {% endblock %}
 ```
 
+After that, add the following line of code to your urls.py file:
+```
+    path('projects/', views.ProjectListView.as_view(), name='project'),
+```
+
 Before we continue to do any of this, we need to create a file inside of our portfolio app. Inside the portfolio_app folder, create a forms.py file. Inside the file the following should be typed in:
 ```
 from django.forms import ModelForm
