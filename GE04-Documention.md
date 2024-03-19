@@ -216,7 +216,7 @@ Contributors: Aidan Meshberg (Form for project create and delete), Zach Snyder (
 <br>
 The create form isn't too bad, as it's very the same as the update project code
 <br>
-```
+````html
 {% extends "portfolio_app/base_template.html" %}
 
 {% block content %}
@@ -230,7 +230,7 @@ The create form isn't too bad, as it's very the same as the update project code
     </form>
 </body>
 {%endblock%}
-```
+````
 
 
 
