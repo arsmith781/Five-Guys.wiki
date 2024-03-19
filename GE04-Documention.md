@@ -41,6 +41,8 @@ Make sure bootstrap was installed in `djvenv` and it's `django_bootstrap5` in se
 # Bootstrap 5 for windows
 Contributors: Zach Snyder
 
+No extra documentation, the process is exactly the same as it is for MAC as we are now working in the virtual environment.
+
 # Display home page of active portfolios, Display portfolio details, Display project list
 Contributors: Justin Mannar
 
