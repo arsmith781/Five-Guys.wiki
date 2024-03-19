@@ -234,7 +234,6 @@ The create form isn't too bad, as it's very the same as the update project code:
 Just replace the word "Create new" and "create" with whatever you need.<br>
 Next is the linking code in views.py
 ```
-```
 def add_project(request):
     port_id = request.GET.get('button_id')
 
@@ -252,8 +251,21 @@ def add_project(request):
         form = AddProject()
     return render(request, 'portfolio_app/add_project.html', {'form': form})
 ```
+This code is making sure the filled out form is valid and then sending you back to the portfolio you came from<br><br>
+Deleting though is a whole different, first here is the code for the delete html page
 ```
-This code is making sure the filled out form is valid and then sending you back to the portfolio you came from
+{% extends "portfolio_app/base_template.html" %}
 
+{% block content %}
+
+<h1> Are you sure you want to delete: </h1>
+<h2> {{ project.title }}
+<br>
+
+<a href="{% url 'delete_project_confirm' %}?port={{ port }}&project={{ project.id }}" class="btn btn-primary">Delete</a>
+<a href="{% url 'delete_project_cancel' %}?port={{ port }}&project={{ project.id }}" class="btn btn-primary">Cancel</a>
+
+{%endblock%}
+```
 
  
