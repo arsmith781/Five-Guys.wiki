@@ -211,7 +211,7 @@ After that update the urls.py file to include the following:
 ```
 
 # Form to update portfolio, Form to create/update/delete project, Form to delete project
-Contributors: Aidan Meshberg
+Contributors: Aidan Meshberg (project create, delete), Zach Snyder (port, project update)  
 
 
 
