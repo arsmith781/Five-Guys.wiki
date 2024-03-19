@@ -211,8 +211,25 @@ After that update the urls.py file to include the following:
 ```
 
 # Form to update portfolio, Form to create/update/delete project, Form to delete project
-Contributors: Aidan Meshberg (project create, delete), Zach Snyder (port, project update)  
+Contributors: Aidan Meshberg (Form for project create and delete), Zach Snyder (Form for port and project update)  
 
+<br>
+The create form isn't too bad, as it's very the same as the update project code
+```html
+{% extends "portfolio_app/base_template.html" %}
+
+{% block content %}
+
+<body>
+    <h2>Create New Project</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Create</button>
+    </form>
+</body>
+{%endblock%}
+```
 
 
 
