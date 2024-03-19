@@ -209,14 +209,11 @@ After that update the urls.py file to include the following:
     path('students/', views.StudentListView.as_view(), name='student'),
     path('student/<int:pk>', views.StudentDetailView.as_view(), name='student-detail'),
 ```
-```
 # Form to update portfolio, Form to create/update/delete project, Form to delete project
 Contributors: Aidan Meshberg (Form for project create and delete), Zach Snyder (Form for port and project update)  
 
-<br>
 The create form isn't too bad, as it's very the same as the update project code:
-```html
-{% extends "portfolio_app/base_template.html" %}
+`{% extends "portfolio_app/base_template.html" %}
 
 {% block content %}
 
@@ -228,8 +225,7 @@ The create form isn't too bad, as it's very the same as the update project code:
         <button type="submit">Update</button>
     </form>
 </body>
-{%endblock%}
-```
+{%endblock%}`
 
 
 
