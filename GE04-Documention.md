@@ -211,8 +211,8 @@ After that update the urls.py file to include the following:
     path('students/', views.StudentListView.as_view(), name='student'),
     path('student/<int:pk>', views.StudentDetailView.as_view(), name='student-detail'),
 ```
-# Form to update portfolio, Form to create/update/delete project, Form to delete project
-Contributors: Aidan Meshberg (Form for project create and delete), Zach Snyder (Form for port and project update)  
+# Form to create portfolio/project, Form to delete project
+Contributors: Aidan Meshberg   
 
 The create form isn't too bad, as it's very the same as the update project code:
 
@@ -302,3 +302,158 @@ def delete_project_confirm(request):
 ```
 the first one if for the delete landing page with two buttons, the two buttons have their own view, both will send you back to the portfolio when you're done, it's just a matter of deleting the project or not
  
+
+# Update Form for Project/Portfolio
+Contributors: Zach Snyder
+
+First we will focus on updating a `project`.
+
+Step 1: Create a form:
+in `forms.py`, add the following code to create a form for the project model. The same form used to add a project can be the form used to update a project, and will be in this documentation. Here is the form code again:
+```
+from django import forms
+from portfolio_app.models import *
+
+class AddProject(forms.ModelForm):
+    class Meta:
+        model = Project
+        fields = ['title', 'description']
+        labels = {
+            'title': 'Title',
+            'description': 'Description'
+        }
+```
+
+
+Step 2: Create a view:
+
+Add the following code into the views.py file as a new view for the update form functionality. This will utilize the form we have just created and send it to the template for display. Make sure to import all models at the top of the `views.py` file by using 
+
+```
+from portfolio_app.forms import *
+```
+
+Here is the code for the new view:
+```
+def update_project(request):
+    port_id = request.GET.get('port_id')
+    proj_id = request.GET.get('project_id')
+    proj= Project.objects.get(id = proj_id)
+    if request.method == 'POST':
+        form = AddProject(request.POST, instance=proj)
+        if form.is_valid():
+            form.save()
+            url = request.session.pop('current_url', '/') + 'portfolio_details?button_id=' + port_id
+            return redirect(url)
+    
+    else: 
+         form = AddProject(instance=proj)
+    return render(request, 'portfolio_app/update_project.html', {'form': form})
+```
+This URL return redirect logic will navigate back to the portfolio details where the update project button was pressed. This is done by the path extension `/portfolio_details` being appended with the `port_id` to return to displaying the portfolio that called the function.
+
+Note: The button I use to navigate to the URL that calls this view has parameters `port_id` and `project_id` appended. Here is the code for the button that updates a project in my app:
+```
+ <a href="{% url 'update_project' %}?port_id={{ portfolio.id }}&project_id={{ i.id }}" class="btn btn-primary">Update</a>
+```
+
+
+Step 3: Add the URL to the path
+In `urls.py`, add the following to the list of paths:
+```
+path('update_project', views.update_project, name = 'update_project'),
+```
+
+
+Step 4: Create the template
+In the `templates\portfolio_app` directory, create an `update_project.html` file.
+
+This template will extend the base class and display the form that the view gathered from the `forms.py` file. Here is my `update_project.html` template code:
+```
+{% extends "portfolio_app/base_template.html" %}
+
+{% block content %}
+
+
+<body>
+    <h2>Update Project</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Update</button>
+    </form>
+</body>
+{%endblock%}
+```
+
+Now your update button for projects should be working. Make sure to test and observe the correct changes in the database.
+
+A similar process can be followed for updating the `portfolio`.
+This is my line of code for the button that navigates to the `update_portfolio` route:
+```
+<a href="{% url 'update_portfolio' %}?button_id={{port.id}}&student_id={{student.id}}" class="btn btn-primary">Update Portfolio</a></p>
+```
+This sends in `port.id` so I know which `portfolio` I am updating, and `student.id` so I know which `student` details page to return to after updating their portfolio.
+
+
+Step 1: Create the portfolio update form. Below was mine:
+```
+class UpdatePortfolio(forms.ModelForm):
+    class Meta:
+        model = Portfolio
+        fields = ['title', 'contact_email', 'is_active', 'about']
+        labels = {'title': 'Title', 'contact_email' : 'Contact Email', 'is_active': 'Is Active', 'about' : 'About'}
+```
+Had there been a create portfolio that form could have been used here. In this instance there was not a pre-existing form.
+
+
+Step 2: Create the view
+Below was my view for updating the portfolio:
+```
+def update_portfolio(request):
+    port_id = request.GET.get('button_id')
+    stud_id = request.GET.get('student_id')
+    
+    port= Portfolio.objects.get(id = port_id)
+    if request.method == 'POST':
+        form = UpdatePortfolio(request.POST, instance=port)
+        if form.is_valid():
+            form.save()
+            url = request.session.pop('current_url', '/') + 'student_details?student_id=' + stud_id
+            return redirect(url)
+    
+    else: 
+         form = UpdatePortfolio(instance=port)
+    return render(request, 'portfolio_app/update_portfolio.html', {'form': form})
+```
+
+
+Step 3: Add the URL to the path
+Add
+```
+path('update_portfolio', views.update_portfolio, name = 'update_portfolio')
+```
+to the list in `urls.py`
+
+
+Step 4: Create the HTML template
+This is the exact same code as updating the project. The only difference is the heading saying `Update Portfolio` rather than `Update Project`
+Here was my template:
+```
+{% extends "portfolio_app/base_template.html" %}
+
+{% block content %}
+
+
+<body>
+    <h2>Update Portfolio</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Update</button>
+    </form>
+</body>
+{%endblock%}
+```
+
+Now your button to update portfolios should work. Test and confirm results in the database.
