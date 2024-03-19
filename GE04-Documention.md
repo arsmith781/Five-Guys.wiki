@@ -215,22 +215,21 @@ Contributors: Aidan Meshberg (Form for project create and delete), Zach Snyder (
 
 <br>
 The create form isn't too bad, as it's very the same as the update project code
-<br>
-```html
+```
 {% extends "portfolio_app/base_template.html" %}
 
 {% block content %}
 
 <body>
-    <h2>Create New Project</h2>
+    <h2>Update Project</h2>
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
-        <button type="submit">Create</button>
+        <button type="submit">Update</button>
     </form>
 </body>
 {%endblock%}
-```<br>
+```
 
 
 
