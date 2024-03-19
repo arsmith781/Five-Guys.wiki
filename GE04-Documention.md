@@ -388,6 +388,9 @@ This template will extend the base class and display the form that the view gath
 
 Now your update button for projects should be working. Make sure to test and observe the correct changes in the database.
 
+
+
+<h2>Update Portfolio Implementation</h2>
 A similar process can be followed for updating the `portfolio`.
 This is my line of code for the button that navigates to the `update_portfolio` route:
 ```
