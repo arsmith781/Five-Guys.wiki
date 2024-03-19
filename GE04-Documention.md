@@ -213,7 +213,10 @@ After that update the urls.py file to include the following:
 Contributors: Aidan Meshberg (Form for project create and delete), Zach Snyder (Form for port and project update)  
 
 The create form isn't too bad, as it's very the same as the update project code:
-`{% extends "portfolio_app/base_template.html" %}
+```
+```
+```
+{% extends "portfolio_app/base_template.html" %}
 
 {% block content %}
 
@@ -225,7 +228,10 @@ The create form isn't too bad, as it's very the same as the update project code:
         <button type="submit">Update</button>
     </form>
 </body>
-{%endblock%}`
+{%endblock%}
+```
+```
+```
 
 
 
