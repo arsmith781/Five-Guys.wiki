@@ -220,17 +220,40 @@ The create form isn't too bad, as it's very the same as the update project code:
 {% block content %}
 
 <body>
-    <h2>Update Project</h2>
+    <h2>Create New Project</h2>
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
-        <button type="submit">Update</button>
+        <button type="submit">Create</button>
     </form>
 </body>
 {%endblock%}
 
 ```
 
+Just replace the word "Create new" and "create" with whatever you need.<br>
+Next is the linking code in views.py
+```
+```
+def add_project(request):
+    port_id = request.GET.get('button_id')
+
+    if request.method == 'POST':
+        form = AddProject(request.POST)
+        if form.is_valid():
+            newProject = form.save(commit = False)
+            newProject.portfolio_id = port_id
+            newProject.save()
+
+            url = request.session.pop('current_url', '/') + 'port_details?button_id=' + port_id
+
+            return redirect(url)
+    else:
+        form = AddProject()
+    return render(request, 'portfolio_app/add_project.html', {'form': form})
+```
+```
+This code is making sure the filled out form is valid and then sending you back to the portfolio you came from
 
 
  
