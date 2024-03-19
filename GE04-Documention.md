@@ -267,5 +267,36 @@ Deleting though is a whole different, first here is the code for the delete html
 
 {%endblock%}
 ```
+This is set up in a way to link to two different views in views.py, instead of doing an if statement I did two views. Why? honestly, idk, it just made more sense in my head<br>
+here's all 3 views in views.py
+```
+def delete_project(request):
+   port = request.GET.get('port_id')
+   proj_id = request.GET.get('projects_id')
+   project = Project.objects.get(id = proj_id)
+   return render(request, 'portfolio_app/delete_project.html', {'project': project, 'port': port})
 
+
+
+def delete_project_cancel(request):
+   port_id = request.GET.get('port')
+   proj_id = request.GET.get('project')
+   project = Project.objects.get(id = proj_id)
+
+   url = request.session.pop('current_url', '/') + 'port_details?button_id=' + port_id
+   return redirect(url)
+
+
+
+def delete_project_confirm(request):
+   port_id = request.GET.get('port')
+   proj_id = request.GET.get('project')
+   project = Project.objects.get(id = proj_id)
+
+   project.delete()
+
+   url = request.session.pop('current_url', '/') + 'port_details?button_id=' + port_id
+   return redirect(url)
+```
+the first one if for the delete landing page with two buttons, the two buttons have their own view, both will send you back to the portfolio when you're done, it's just a matter of deleting the project or not
  
