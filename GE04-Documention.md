@@ -118,6 +118,66 @@ At this point, you can edit your index.html file to look like this:
 ```
 Once this is done, save your code and refresh your server, and you should see the students with an active portfolio
 
+Display portfolio details:
+
+In order to display the portfolio details, I altered my student_detail.html to look like the following:
+```
+<li>Portfolio Active: {{ student.portfolio.is_Active }}</li>
+    <li>Contact Email: {{ student.portfolio.email }}</li>
+    <li>Description: {{ student.portfolio.about }}</li>
+    
+<h2>Projects</h2>
+<div class="blue-box">
+    <a class="btn btn-info" href="{% url 'create_Project' %}" role="button">Create new</a>
+    </div>
+    {% for project in student.portfolio.project_set.all %}
+        <li>{{ project.title }}
+            <div class="blue-box">
+            <a class="btn btn-info" href="{{ project.get_absolute_url }}" role="button">View</a>
+            </div>
+            <div class="yellow-box">
+            <a class="btn btn-sm btn-info" href="{% url 'update_Project' project.id %}" role="button">Update</a>
+            </div>
+            <div class="red-box">
+            <a class="btn btn-danger btn-sm " href="{% url 'delete_Project' project.id %}" role="button">Delete</a>
+            </div>
+            <p></p>
+        </li>
+    {% endfor  %}
+</ul>
+```
+I also used these 5 urls to link the buttons to their respective links:
+```
+path('create_Project/', views.add_project, name='create_Project'),
+    path('update_Project/<str:pk>/', views.update_project, name= 'update_Project'),
+    path('delete_Project/<str:pk>/', views.delete_project, name= 'delete_Project'),
+    path('view_Portfolio/',views.view_portfolio, name='view_Portfolio'),
+    path('update_Portfolio/<int:pk>/',views.update_Portfolio,name='update_Portfolio')
+```
+Once you change those to your links, respectively, you should be able to see the portfolio details
+
+Displaying project list:
+
+in order to display the active projects, I altered my project_list.py file to look like the following:
+```
+{% extends 'portfolio_app/base_template.html' %}
+
+{% block content %}
+    <h1>Project List</h1>
+    {% if project_list %}
+        <ul>
+            {% for project in project_list %}
+                <li>
+                    <a href = "{{ project.get_absolute_url }}">{{project.title }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>There are no projects registered.</p>
+    {% endif %}
+{% endblock %}
+``` 
+
 # Display project detail, Display student list, Display Student details
 Contributors: Alejandro Barragan
 
