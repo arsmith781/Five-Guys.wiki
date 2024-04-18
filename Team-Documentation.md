@@ -330,7 +330,25 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-from .models import *Insert models of your program*
+from .models import # Import models of your program
 ```
-Inside of the tests file, you will want to create a 
+Inside of the tests file, you will want to create a class and some functions for testing as shown below:
+```python
+class TestName(StaticLiveServerTestCase):
+   @classmethod
+   def setUpClass(cls):
+       super().setUpClass()
+       cls.browser = webdriver.Firefox()
 
+   @classmethod
+   def tearDownClass(cls):
+      cls.browser.quit()
+      super().tearDownClass()
+
+def setUp(self):
+   super().setUp()
+
+def # Insert test name (self)
+```
+
+To make sure the tests run smoothly, 
