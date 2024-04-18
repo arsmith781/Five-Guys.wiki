@@ -315,8 +315,8 @@ At this point, if you followed this documentation, you should have a way for you
 
 First thing you want to make sure you do is to have Firefox installed on your system.
 Start up your virtual environment and run this command:
-'''
+```
 py -m pip install selenium
-'''
+```
 
 
