@@ -229,8 +229,7 @@ def createWorkRequests(request):
 
 The roles in the allow_users _**must match**_ the names of the groups added to the admin panel. Now we can logout via [http://127.0.0.1:8000/accounts/logout/](http://127.0.0.1:8000/accounts/logout/) and go to the the view functions URL we added decorators to. If we are not logged in we should be redirected to do so. If we are logged in and not an allowed role the website should bring up a _super basic_ HTML saying so (white screen with text). 
 
-<br>
-# Attribute (object) based permissions: Aidan Meshberg
+# Attribute (object) based permissions: Aidan Meshber
 <br>
 Overview:
 With attribute based, it's like how we set up the portfolio app but it gets much more involved. The attributes can be anything from where you're accessing something, what time it is, or even as simple as department (which is what we did). In many UCCS cybersecurity classes we go over what it means to have a "secure" connection, and many industry places will use time and point of access to make sure that their system is secure. For example, no one can log into a server off of working hours and lunch, so if someone is trying to access it during those hours the connection is immediately shut down, the audit (log of everything that happens in a server) is updated, and some system admin would be immediately notified. For the portfolio app, any student (department) would be aloud to make a portfolio and all things attached to that, any companies wouldn't be aloud to do that, as they aren't in the department students are.
