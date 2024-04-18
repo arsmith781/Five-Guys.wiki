@@ -314,9 +314,12 @@ At this point, if you followed this documentation, you should have a way for you
 # Intergration Testing: Alejandro Barragan
 
 First thing you want to make sure you do is to have Firefox installed on your system.
-Start up your virtual environment and run this command:
+Start up your virtual environment and run these two commands:
 ```
 py -m pip install selenium
+```
+```
+py -m pip install geckodriver
 ```
 
 
