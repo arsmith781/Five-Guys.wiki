@@ -311,3 +311,12 @@ There is no code snippets below for this section, as the 3 lines needed to be im
 If logged in, the user will be able to use the functionality like normal. If logged out, the user will be redirected to the login page. Django’s implementation accounts for any way a user may access the page, so trying to use my button or navigating to the /add_event/ path in my web application reroutes unauthorized users to the login page no matter how they may get to it.
 At this point, if you followed this documentation, you should have a way for your users to create an account on your website, login to those accounts, and have some functionality where being logged into an account is the only way for the user to use that functionality.
 
+# Intergration Testing: Alejandro Barragan
+
+First thing you want to make sure you do is to have Firefox installed on your system.
+Start up your virtual environment and run this command:
+'''
+py -m pip install selenium
+'''
+
+
