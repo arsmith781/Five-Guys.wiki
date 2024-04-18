@@ -51,7 +51,7 @@ With that done, the other selenium tests will follow similar formats (ateast for
 
 ***
 
-# Role Based Authentication
+# Role Based Authentication: Adam Smith
 
 By Adam Smith
 
