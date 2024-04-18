@@ -258,3 +258,56 @@ has_perm()
 function checks if a model (class) can do something, if they have permission, they can, if not, they can't.
 Time and location are much more involved, so I won't mention them in detail.
 For time you have to set up starting, end, and the permission time. Then you need to check what time it is and confirm or deny based on that. The entire process is a bit lengthy code wise. Location based permission is even more involved, as you have to geo check where people are.
+
+
+# Role Based Permissions
+Contributors: Zach Snyder
+
+Create Form for registration
+In forms.py, at the top add this line of code:
+from django.contrib.auth import get_user_model 
+This will import the function to get a user model, we can call this function to set our forms model attribute to a Django user model.
+Add whatever fields you want to use from the user model. The options are username, password(need these two for authentication), last_name, email, first_name. There are other fields such as is_staff, is_active, date_joined, etc. that Django will take care of for you. If you want to have different roles accessing different things, you could play with setting the is_staff option later on. Full code for my form will be provided in the code section.
+
+Allow users to Register
+Create a view for registration, I named mine “register”
+We will use the same basic code we have been using to implement forms with Django. My code provided below. Make sure to import your form from your forms.py file. The view logic will need to consist of logic to return form and html template displaying the form if the request is not a post, and if it is a post ensuring the form is valid and saving the user in the database.
+Next, create a url path that links the path name to the view.
+Then, create an HTML template to show the form. These templates have looked pretty much the same for any form we have implemented so far in Django, and again my html template code will be in the code section below.
+At this point, I am able to go to localhost:8000/register and fill out the form and see that user populate in the database.
+Logging users in
+For this, I will be implementing Django’s authentication form. It is easy to use out of the box. 
+To create the view, it looks like the view logic that deals with any other form.
+First at the top of views.py, import the following 
+from django.contrib.auth.forms import AuthenticationForm # This is the form
+from django.contrib.auth import login # This out of the box logic will log the #user in
+ 
+Then define your login view.
+Use similar logic for other forms, using AuthenticationForm as the form. Except this time the form argument is the request is a POST will be (request)
+There is a get_user function you can use on the form to store in a variable.
+Using login(request, user) will log the user in
+Note: For some reason my redirect will not absolutely take the user to the home page. It seems to be going to the last page the user was on before attempting to log in.  And if trying to open a new tab and access localhost:8000/login right away(so there is no previous page the user was on), it will try to navigate to /accounts/profile which I do not have setup. The fix for this was to add this line of code to my settings.py file:
+LOGIN_REDIRECT_URL = '/'
+
+I still could not figure out how to make it go back to the home page, but as I have the website set up it can log a user in which is good enough to get into allowing users to do role based operations.
+My template was the exact same as the register template except the button said login instead of create account. Also, putting this template under a registration directory in your templates directory made it so I did not have to set up a url path for it as there already is one in Django’s urls.py
+
+Making Certain Views Role Based
+This part was very simple. 
+Import Django’s login required decorator in views.py with:
+from django.contrib.auth.decorators import login_required
+
+Then for any view that you want to protect so that only logged in users can access it, simply add:
+@login_required 
+Above the definition
+Example:
+@login_required
+def my_view(request):
+ 	….
+In settings.py, you must redirect logins to the correct login url. My login url path is localhost:8000/login. By default the path extension is /accounts/login, which we do not have defined currently in urls.py. Add this line to settings.py to change it to /login/:
+LOGIN_URL = '/login/'
+
+There is no code snippets below for this section, as the 3 lines needed to be implemented are listed in this section.
+If logged in, the user will be able to use the functionality like normal. If logged out, the user will be redirected to the login page. Django’s implementation accounts for any way a user may access the page, so trying to use my button or navigating to the /add_event/ path in my web application reroutes unauthorized users to the login page no matter how they may get to it.
+At this point, if you followed this documentation, you should have a way for your users to create an account on your website, login to those accounts, and have some functionality where being logged into an account is the only way for the user to use that functionality.
+
