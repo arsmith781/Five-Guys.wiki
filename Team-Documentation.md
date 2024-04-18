@@ -74,7 +74,7 @@ At the bottom
 LOGIN_REDIRECT_URL = '/'
 ```
 
-# HTML Templates
+## HTML Templates
 HTML templates can downloaded from the following link
 [registration.zip](https://drive.google.com/file/d/1j7FYnCWSvRDA1LZUnYrEHfQeCB56jCVx/view)
  place the downloaded folder into your apps "templates" folder. The folder structure is shown below
@@ -173,7 +173,7 @@ Now a user should be able to register and be redirected to the login page post-r
 
 For now this is all I need for my app. If desired the slides can be followed for a page to show the user information so that they can change it. 
 
-# Having view functions require a logged-in user.
+## Having view functions require a logged-in user.
 Now that the user can log in we should hide some of the website functionality from users that are not logged in. To do so we will use a Django mixin for our class based list and detail views. The code for this is below
 ```python 
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -193,7 +193,7 @@ from django.http import HttpResponse
 from django.shortcuts import redirect
 
 
-# decorator for views function requiring a login
+## Decorator for views function requiring a login
 def allowed_users(allowed_roles=[]):
     # pass in the function we're wrapping
     def decorator(view_func):
