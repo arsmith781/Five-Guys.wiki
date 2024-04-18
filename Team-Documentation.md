@@ -321,5 +321,16 @@ py -m pip install selenium
 ```
 py -m pip install geckodriver
 ```
+Inside of your tests.py file, you will want to import the following:
+```python
+from django.contrib.staticfiles.testing import StaticLiveServerTestCase
+from selenium import webdriver
 
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+
+from .models import *Insert models of your program*
+```
+Inside of the tests file, you will want to create a 
 
