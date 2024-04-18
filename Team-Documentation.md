@@ -257,4 +257,4 @@ has_perm()
 ```
 function checks if a model (class) can do something, if they have permission, they can, if not, they can't.
 Time and location are much more involved, so I won't mention them in detail.
-For time you have to set up starting, end, and the permission time. Then you need to check what time it is and confirm or deny based on that. The entire process is a bit lengthy code wise 
+For time you have to set up starting, end, and the permission time. Then you need to check what time it is and confirm or deny based on that. The entire process is a bit lengthy code wise. Location based permission is even more involved, as you have to geo check where people are.
