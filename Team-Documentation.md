@@ -326,10 +326,6 @@ Inside of your tests.py file, you will want to import the following:
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 from selenium import webdriver
 
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-
 from .models import # Import models of your program
 ```
 Inside of the tests file, you will want to create a class and some functions for testing as shown below:
