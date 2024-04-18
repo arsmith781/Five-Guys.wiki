@@ -58,7 +58,7 @@ By Adam Smith
 For role-based authentication "L20 User Authentication and Permissions" was very helpful. The steps described in this document follow the steps explained in this lecture. Here's a download link.
 [L20 User Authentication.pdf](https://github.com/arsmith781/QRC-Work-Requests/files/14968065/L20.User.Authentication.pdf)
 
-# Settings.py changes
+## Settings.py changes
 The first step was to add some information to the settings.py file. You must add the path to the templates folder so django can find some new templates we'll add later. You must also add a URL path to go to once a user is logged in.
 
 Code to add to settings.py
@@ -98,7 +98,7 @@ Once that is done comment out the following line in the login.html, this line is
 
 One this is commented out you can start the server and go to [http://127.0.0.1:8000/accounts/login/](http://127.0.0.1:8000/accounts/login/) and try to login with your superuser account that is used in the admin panel. 
 
-# Register a new user
+## Register a new user
 To register a new user a new user group needs to created in the admin panel. 
 
 Once this is done a user attribute can be added to any model. This class will extend django default "User" class which has several attributes associated with it. [Django documentation here](https://docs.djangoproject.com/en/5.0/ref/contrib/auth/)
