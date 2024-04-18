@@ -229,7 +229,32 @@ def createWorkRequests(request):
 
 The roles in the allow_users _**must match**_ the names of the groups added to the admin panel. Now we can logout via [http://127.0.0.1:8000/accounts/logout/](http://127.0.0.1:8000/accounts/logout/) and go to the the view functions URL we added decorators to. If we are not logged in we should be redirected to do so. If we are logged in and not an allowed role the website should bring up a _super basic_ HTML saying so (white screen with text). 
 
+<br>
+# Attribute (object) based permissions: Aidan Meshberg
+Overview:
+With attribute based, it's like how we set up the portfolio app but it gets much more involved. The attributes can be anything from where you're accessing something, what time it is, or even as simple as department (which is what we did). In many UCCS cybersecurity classes we go over what it means to have a "secure" connection, and many industry places will use time and point of access to make sure that their system is secure. For example, no one can log into a server off of working hours and lunch, so if someone is trying to access it during those hours the connection is immediately shut down, the audit (log of everything that happens in a server) is updated, and some system admin would be immediately notified. For the portfolio app, any student (department) would be aloud to make a portfolio and all things attached to that, any companies wouldn't be aloud to do that, as they aren't in the department students are.
 
+How to implement, depending on what you want, you just have to set parameters that coincide with what you want. Want people to be off from 11:30am-12:30pm and 8pm-8am? Then set a time module to say that it's inaccessible during that time. Want some users to do something while others can't? Just lock out what you don't want people to do. It's all dependent on what you need with attribute based
 
+Django example:
+```
+from django.db import models
 
+class aModel(models.Model):
+    #whatever this model has
 
+    class Meta:
+        permissions = [
+            ("can_edit_feature", "Can edit this feature"),
+            ("can_delete_instance", "Can delete this instance"),
+            #List keeps going as needed
+        ]
+```
+
+in addition to this, the 
+```
+has_perm()
+```
+function checks if a model (class) can do something, if they have permission, they can, if not, they can't.
+Time and location are much more involved, so I won't mention them in detail.
+For time you have to set up starting, end, and the permission time. Then you need to check what time it is and confirm or deny based on that. The entire process is a bit lengthy code wise 
