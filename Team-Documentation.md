@@ -326,6 +326,10 @@ Inside of your tests.py file, you will want to import the following:
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 from selenium import webdriver
 
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import 
+
 from .models import # Import models of your program
 ```
 Inside of the tests file, you will want to create a class and some functions for testing as shown below:
@@ -346,5 +350,21 @@ def setUp(self):
 
 def # Insert test name (self)
 ```
-
-To make sure the tests run smoothly, 
+To run a test inside of the test, we can create a fake instance of a model with variables to test the temporary data.
+```python
+testApiary = Apiary.objects.create(
+   title="Test Apiary",
+   company="Example Company",
+   email="example@uccs.edu",
+   about="Description",
+   is_published=True
+)
+```
+Now add this line to start a test on a browser.
+```python
+self.browser.get(self.live_server_url)
+```
+Now when the test is running, we can tell the test to wait a certain amount of time before exiting so Selenium can find data to fill a form. Add this line and modify the 10 as you like:
+```python
+wait = WebDriverWait(self.browser, 10)
+```
