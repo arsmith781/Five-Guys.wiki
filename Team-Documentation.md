@@ -368,3 +368,17 @@ Now when the test is running, we can tell the test to wait a certain amount of t
 ```python
 wait = WebDriverWait(self.browser, 10)
 ```
+You can now test to open a webbrowser but to test individual models, you will need to add this to your tests.py file:
+```python
+from django.test import TestCase
+from myapp.models import MyModel
+
+class MyModelTestCase(TestCase):
+    def test_my_model_creation(self):
+        # Create an instance of MyModel
+        obj = MyModel.objects.create(name="Test")
+
+        # Assert that the object was created successfully
+        self.assertEqual(obj.name, "Test")
+```
+With this, you can run ```py manage.py runtest``` and the console will not only open a web page but also display results via numbers on the console.
