@@ -1,6 +1,6 @@
 
 # Bootstrap 5 for Mac
-Contributors: Adam
+Contributors: Adam Smith
 
 Activate the venv for your project and run
 ```
