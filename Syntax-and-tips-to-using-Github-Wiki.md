@@ -1,3 +1,4 @@
+By Adam Smith
 # Table of Contents
 1. [Top of Page](#top-of-page)
 2. [First Header](#first-header)
